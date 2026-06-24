@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StitchFlow - Order Details</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="order-details">
+  <main class="app-shell">
+    <header class="page-header">
+      <a class="icon-link" href="index.html" aria-label="Back to orders">Back</a>
+      <div>
+        <p class="eyebrow">Order dashboard</p>
+        <h1>Order Details</h1>
+      </div>
+    </header>
+
+    <section id="orderSummary" class="summary-card"></section>
+
+    <nav class="detail-tabs" aria-label="Order sections">
+      <button class="tab-button active" type="button" data-tab="measurements">Measurements</button>
+      <button class="tab-button" type="button" data-tab="payment">Payment</button>
+      <button class="tab-button" type="button" data-tab="status">Status</button>
+      <button class="tab-button" type="button" data-tab="notes">Notes</button>
+    </nav>
+
+    <section class="detail-card tab-panel active" id="measurementsPanel">
+      <h2>Measurements</h2>
+      <form id="measurementForm" class="stacked-form">
+        <div class="measurement-grid">
+          <label>Height <input name="height" type="number" min="0" step="0.25" placeholder="inches"></label>
+          <label>Chest <input name="chest" type="number" min="0" step="0.25" placeholder="inches"></label>
+          <label>Waist <input name="waist" type="number" min="0" step="0.25" placeholder="inches"></label>
+          <label>Hip <input name="hip" type="number" min="0" step="0.25" placeholder="inches"></label>
+          <label>Shoulder <input name="shoulder" type="number" min="0" step="0.25" placeholder="inches"></label>
+          <label>Sleeve Length <input name="sleeveLength" type="number" min="0" step="0.25" placeholder="inches"></label>
+          <label>Neck <input name="neck" type="number" min="0" step="0.25" placeholder="inches"></label>
+          <label>Inseam <input name="inseam" type="number" min="0" step="0.25" placeholder="inches"></label>
+          <label>Armhole <input name="armhole" type="number" min="0" step="0.25" placeholder="inches"></label>
+          <label>Shirt Length <input name="shirtLength" type="number" min="0" step="0.25" placeholder="inches"></label>
+          <label>Trouser Length <input name="trouserLength" type="number" min="0" step="0.25" placeholder="inches"></label>
+        </div>
+        <label>
+          Measurement notes
+          <textarea name="notes" rows="4" placeholder="Fit preference, collar style, special details..."></textarea>
+        </label>
+        <p class="message" data-message="measurements" role="status"></p>
+        <button class="primary-button" type="submit">Save Measurements</button>
+      </form>
+    </section>
+
+    <section class="detail-card tab-panel" id="paymentPanel">
+      <h2>Payment</h2>
+      <form id="paymentForm" class="stacked-form">
+        <label>
+          Total amount (LKR)
+          <input name="totalAmount" type="number" min="0" step="1" required>
+        </label>
+        <label>
+          Advance paid (LKR)
+          <input name="advancePaid" type="number" min="0" step="1" required>
+        </label>
+        <label>
+          Balance amount (LKR)
+          <input name="balanceAmount" type="number" readonly>
+        </label>
+        <p id="balanceHint" class="hint-text"></p>
+        <label>
+          Payment method
+          <select name="paymentMethod">
+            <option>Cash</option>
+            <option>Card</option>
+            <option>Bank Transfer</option>
+            <option>Online Payment</option>
+          </select>
+        </label>
+        <label>
+          Payment status
+          <select name="paymentStatus">
+            <option>Pending</option>
+            <option>Paid</option>
+          </select>
+        </label>
+        <label>
+          Payment date
+          <input name="paymentDate" type="date">
+        </label>
+        <label>
+          Payment notes
+          <textarea name="paymentNotes" rows="4" placeholder="Receipt number, bank reference, extra notes..."></textarea>
+        </label>
+        <p class="message" data-message="payment" role="status"></p>
+        <button class="primary-button" type="submit">Save Payment</button>
+      </form>
+    </section>
+
+    <section class="detail-card tab-panel" id="statusPanel">
+      <h2>Order Status</h2>
+      <form id="statusForm" class="stacked-form">
+        <fieldset class="status-options">
+          <legend>Choose current status</legend>
+          <label class="status-choice">
+            <input type="radio" name="orderStatus" value="In Progress">
+            <span>
+              <strong>In Progress</strong>
+              <small>Work is currently being done</small>
+            </span>
+          </label>
+          <label class="status-choice">
+            <input type="radio" name="orderStatus" value="Stitched">
+            <span>
+              <strong>Stitched</strong>
+              <small>Stitching is completed</small>
+            </span>
+          </label>
+          <label class="status-choice">
+            <input type="radio" name="orderStatus" value="Ready">
+            <span>
+              <strong>Ready</strong>
+              <small>Order is ready for collection</small>
+            </span>
+          </label>
+          <label class="status-choice">
+            <input type="radio" name="orderStatus" value="Delivered">
+            <span>
+              <strong>Delivered</strong>
+              <small>Customer has collected the order</small>
+            </span>
+          </label>
+        </fieldset>
+        <p class="message" data-message="status" role="status"></p>
+        <button class="primary-button" type="submit">Save Status</button>
+      </form>
+    </section>
+
+    <section class="detail-card tab-panel" id="notesPanel">
+      <h2>Notes</h2>
+      <form id="notesForm" class="stacked-form">
+        <label>
+          General order notes
+          <textarea name="notes" rows="4" placeholder="Fabric, style, urgent notes..."></textarea>
+        </label>
+        <label>
+          Special customer instructions
+          <textarea name="specialInstructions" rows="4" placeholder="Customer preferences or collection instructions..."></textarea>
+        </label>
+        <p class="message" data-message="notes" role="status"></p>
+        <button class="primary-button" type="submit">Save Notes</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

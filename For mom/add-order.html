@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StitchFlow - Add Order</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="add-order">
+  <main class="app-shell">
+    <header class="page-header">
+      <a class="icon-link" href="index.html" aria-label="Back to orders">Back</a>
+      <div>
+        <p class="eyebrow">New customer order</p>
+        <h1>Add New Order</h1>
+      </div>
+    </header>
+
+    <form id="addOrderForm" class="stacked-form">
+      <label>
+        Customer name
+        <input name="customerName" type="text" placeholder="Customer name" required>
+      </label>
+      <label>
+        Phone number
+        <input name="phone" type="tel" placeholder="077 123 4567" required>
+      </label>
+      <label>
+        Dress type
+        <input name="dressType" type="text" placeholder="Shirt, kurta, suit..." required>
+      </label>
+      <div class="two-column">
+        <label>
+          Order date
+          <input name="orderDate" type="date" required>
+        </label>
+        <label>
+          Delivery date
+          <input name="deliveryDate" type="date" required>
+        </label>
+      </div>
+      <label>
+        Total amount (LKR)
+        <input name="totalAmount" type="number" min="0" step="1" placeholder="0" required>
+      </label>
+      <label>
+        Notes
+        <textarea name="notes" rows="4" placeholder="Fabric, style, urgent notes..."></textarea>
+      </label>
+
+      <p id="message" class="message" role="status"></p>
+      <button class="primary-button" type="submit">Save Order</button>
+      <a class="secondary-button" href="index.html">Cancel</a>
+    </form>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

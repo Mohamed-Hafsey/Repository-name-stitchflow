@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StitchFlow - Orders</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="home">
+  <main class="app-shell">
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">Tailoring dashboard</p>
+        <h1>StitchFlow</h1>
+        <p>Simple tailoring order management</p>
+      </div>
+    </header>
+
+    <section class="toolbar" aria-label="Order tools">
+      <label class="search-box">
+        <span>Search orders</span>
+        <input id="searchInput" type="search" placeholder="Name, order ID, or phone">
+      </label>
+      <a class="primary-button" href="add-order.html">Add New Order</a>
+    </section>
+
+    <nav class="filter-row" aria-label="Order filters">
+      <button class="filter-button active" type="button" data-filter="all">All</button>
+      <button class="filter-button" type="button" data-filter="pending-payment">Pending Payment</button>
+      <button class="filter-button" type="button" data-filter="ready">Ready</button>
+      <button class="filter-button" type="button" data-filter="delivered">Delivered</button>
+    </nav>
+
+    <section id="ordersList" class="order-list" aria-live="polite"></section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
